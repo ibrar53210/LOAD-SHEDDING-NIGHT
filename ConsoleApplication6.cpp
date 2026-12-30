@@ -92,6 +92,8 @@ void showHelp() {
     cout << "9. Studying is not allowed at energy 20 or below.\n";
     cout << "10. Charging is unavailable during darkness\n";
     cout << "    and the charger-blocked period.\n";
+    cout << "11. Choosing Continue Studying in hour 5 blocks charging\n";
+    cout << "    during hours 6 and 7.\n";
 
     cout << "\nPLAYER CHOICES:\n";
     cout << "1. Study\n";
@@ -127,7 +129,8 @@ void showScreen(
     cout << "Energy: " << p->energy
         << "   Battery: " << p->battery
         << "   Topics: " << p->learned
-        << "/" << WIN_TOPICS << "\n";
+        << "/" << (SUBJECTS * TOPICS)
+        << " (Target: " << WIN_TOPICS << ")\n";
 
     for (int s = 0; s < SUBJECTS; s++) {
         cout << " " << NAMES[s] << ": ";
